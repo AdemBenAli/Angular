@@ -20,7 +20,7 @@ body {
 
 /* Les composants sont des éléments personnalisés : on les passe en bloc */
 app-header, app-navbar, app-user-profile, app-friends-list,
-app-notifications, app-conference-list, app-footer { display: block; }
+app-notifications, app-conference-list, app-conference-details, app-footer { display: block; }
 
 /* ----- Carte "section" réutilisable (profil, amis, notifications, conférences) ----- */
 .card {

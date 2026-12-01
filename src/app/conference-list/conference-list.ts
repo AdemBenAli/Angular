@@ -2,15 +2,15 @@ import { Component, computed, signal } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference';
+import { ConferenceDetails } from '../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, DatePipe, UpperCasePipe],
+  imports: [FormsModule, DatePipe, UpperCasePipe, ConferenceDetails],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
-  // Liste des conférences (propriété classique : on modifie directement nbParticipants)
   readonly conferences: Conference[] = [
     {
       id: 1,
@@ -41,16 +41,10 @@ export class ConferenceList {
     },
   ];
 
-  // Texte saisi dans la zone de recherche (two-way binding avec [(ngModel)])
   readonly searchTerm = signal('');
-
-  // id de la conférence dont on affiche les détails (0 = aucune)
-  readonly selectedId = signal(0);
-
-  // Date du jour : sert à ne garder que les conférences "à venir"
+  readonly selectedConference = signal<Conference | null>(null);
   readonly today = new Date();
 
-  // Signal computed : se recalcule tout seul quand searchTerm change
   readonly filtered = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     return this.conferences.filter(
@@ -62,14 +56,13 @@ export class ConferenceList {
     return c.maxParticipants - c.nbParticipants;
   }
 
-  // +1 participant par clic (sans dépasser la capacité maximale)
   register(c: Conference): void {
     if (this.remainingPlaces(c) > 0) {
       c.nbParticipants++;
     }
   }
 
-  toggleDetails(id: number): void {
-    this.selectedId.update((current) => (current === id ? 0 : id));
+  selectConference(conference: Conference): void {
+    this.selectedConference.set(conference);
   }
 }

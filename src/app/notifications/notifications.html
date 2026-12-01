@@ -6,9 +6,7 @@
 
       @if (notifications().length === 0) {
         <p>Vous n'avez aucune nouvelle notification.</p>
-      } @else if (notifications().length === 1) {
-        <p>Vous avez 1 nouvelle notification.</p>
-      } @else {
+      }  @else {
         <p>Vous avez {{ notifications().length }} nouvelles notifications.</p>
       }
 

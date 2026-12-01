@@ -1,0 +1,21 @@
+<section class="details" aria-labelledby="conference-details-title" aria-live="polite">
+  <div class="details__header">
+    <span class="details__icon" aria-hidden="true">🎤</span>
+    <h2 id="conference-details-title">Détail de la conférence</h2>
+  </div>
+
+  <div class="details__content">
+    <p class="details__badge">Conférence sélectionnée depuis la liste.</p>
+    <p><strong>Titre :</strong> {{ conference().title }}</p>
+    <p><strong>Description :</strong> {{ conference().description }}</p>
+    <p><strong>Lieu :</strong> {{ conference().place }}</p>
+    <p><strong>Date :</strong> {{ conference().date | date: 'yyyy-MM-dd' }}</p>
+    <p><strong>Places disponibles :</strong> {{ remainingPlaces() }}</p>
+    <button
+      type="button"
+      class="details__button"
+      [disabled]="remainingPlaces() === 0"
+      (click)="register()"
+    >S'inscrire</button>
+  </div>
+</section>

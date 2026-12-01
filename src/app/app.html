@@ -1,11 +1,8 @@
-<app-header id="accueil" appTitle="Conference App" subtitle="Bienvenue sur votre espace utilisateur" />
+<app-header appTitle="Conference App" subtitle="Bienvenue sur votre espace utilisateur" />
 <app-navbar />
 
 <main class="container">
-  <app-user-profile id="profil" />
-  <app-friends-list id="amis" />
-  <app-notifications id="notifications" />
-  <app-conference-list id="conferences" />
+  <router-outlet />
 </main>
 
 <app-footer appName="Conference App" />

@@ -23,9 +23,19 @@
   background: #f8fafc;
 }
 .conf.selected { border-color: var(--blue); background: #f0f6ff; }
-.conf h3 { margin: 0 0 1rem; color: var(--navy); font-size: 1.15rem; cursor: pointer; }
+.conf h3 { margin: 0 0 1rem; font-size: 1.15rem; }
+.conf__select {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.conf__select:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
 .conf p { margin: 0.6rem 0; }
-.description { color: var(--muted); font-style: italic; }
 
 .btn {
   margin-top: 0.5rem;

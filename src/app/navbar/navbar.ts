@@ -1,28 +1,25 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 interface NavLink {
   label: string;
-  target: string; // id de la section visée
+  path: string;
 }
 
 @Component({
   selector: 'app-navbar',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
   readonly links: NavLink[] = [
-    { label: 'Accueil', target: 'accueil' },
-    { label: 'Profil', target: 'profil' },
-    { label: 'Conférences', target: 'conferences' },
-    { label: 'Amis', target: 'amis' },
-    { label: 'Notifications', target: 'notifications' },
-    { label: 'Admin', target: 'admin' }, // page à venir (routage : prosit suivant)
+    { label: 'Accueil', path: '/' },
+    { label: 'Profil', path: '/profile' },
+    { label: 'Conférences', path: '/conferences' },
+    { label: 'Amis', path: '/friends' },
+    { label: 'Notifications', path: '/notifications' },
+    { label: 'Communication', path: '/communication' },
+    { label: 'Admin', path: '/admin' },
   ];
-
-  readonly active = signal('accueil');
-
-  select(target: string): void {
-    this.active.set(target);
-  }
 }
